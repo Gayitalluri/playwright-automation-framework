@@ -2,11 +2,7 @@
 
 A portfolio-grade E2E testing framework for modern web applications, built with Playwright and TypeScript.
 
-[![CI](https://github.com/your-username/playwright-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/playwright-automation-framework/actions)
-
-## Overview
-
-This framework is designed to showcase professional-grade test automation skills. It follows industry best practices including Page Object Model (POM), data-driven testing, and comprehensive reporting.
+[![CI](https://github.com/Gayitalluri/playwright-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Gayitalluri/playwright-automation-framework/actions)
 
 ## Table of Contents
 
@@ -95,7 +91,7 @@ This framework is designed to showcase professional-grade test automation skills
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/playwright-automation-framework.git
+git clone https://github.com/Gayitalluri/playwright-automation-framework.git
 cd playwright-automation-framework
 
 # Install dependencies
@@ -239,7 +235,7 @@ No secrets are required for this public demo project. For private projects with 
 Add these badges to your README for CI status:
 
 ```markdown
-[![CI](https://github.com/your-username/playwright-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/playwright-automation-framework/actions)
+[![CI](https://github.com/Gayitalluri/playwright-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Gayitalluri/playwright-automation-framework/actions)
 [![Playwright](https://img.shields.io/badge/Playwright-1.65.2-brightgreen.svg)](https://playwright.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
 ```
