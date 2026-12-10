@@ -1,0 +1,41 @@
+{
+  "reqres": {
+    "baseUrl": "https://reqres.in/api",
+    "validEmail": "eve.holt@reqres.in",
+    "validPassword": "city1017",
+    "endpoints": {
+      "users": "/users",
+      "register": "/register",
+      "login": "/login",
+      "user": "/users/{id}"
+    }
+  },
+  "testUsers": {
+    "validUser": {
+      "email": "eve.holt@reqres.in",
+      "password": "city1017",
+      "name": "Eve Holt"
+    },
+    "newUser": {
+      "email": "test.user@example.com",
+      "firstName": "Test",
+      "lastName": "User"
+    }
+  },
+  "authCredentials": {
+    "validToken": "reqres_v2_token_5b61bd3c31b6c8a2e54b98d8",
+    "invalidToken": "invalid_token_12345"
+  },
+  "expectedResponses": {
+    "successfulRegister": 200,
+    "unauthorized": 401,
+    "notFound": 404,
+    "validUser": {
+      "id": 7,
+      "email": "eve.holt@reqres.in",
+      "firstName": "Eve",
+      "lastName": "Holt",
+      "avatar": "https://reqres.in/img/faces/7-image.jpg"
+    }
+  }
+}

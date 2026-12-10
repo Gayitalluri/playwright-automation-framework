@@ -1,0 +1,56 @@
+{
+  "name": "playwright-automation-framework",
+  "version": "1.0.0",
+  "description": "Portfolio-grade Playwright automation framework for e-commerce UI and API testing",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "automation",
+    "e2e-testing",
+    "sdet"
+  ],
+  "author": "SDET Team",
+  "license": "ISC",
+  "type": "module",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "test:debug": "npx playwright test --debug",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:regression": "npx playwright test --grep @regression",
+    "test:chromium": "npx playwright test --project=Chromium",
+    "test:firefox": "npx playwright test --project=Firefox",
+    "test:webkit": "npx playwright test --project=WebKit",
+    "test:mobile": "npx playwright test --project='Mobile Chrome'",
+    "test:api": "npx playwright test tests/api --project=Chromium",
+    "report": "npx playwright show-report",
+    "report:allure": "allure serve allure-results",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "lint": "npx eslint tests pages fixtures utils --ext .ts",
+    "format": "npx prettier --write .",
+    "check-deps": "npm audit --production",
+    "security-scan": "dependency-check.sh",
+    "docker:build": "docker build -t playwright-framework .",
+    "docker:run": "docker run --rm -it playwright-framework",
+    "cleanup": "rm -rf test-results && rm -rf trace && rm -rf allure-results",
+    "start:api-mock": "node utils/api-mock-server.js"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.65.2",
+    "allure-playwright": "^3.16.0",
+    "axe-core": "^4.14.1",
+    "dotenv": "^18.0.10",
+    "fs-extra": "^11.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-n": "^17.0.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}

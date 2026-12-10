@@ -1,0 +1,50 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Sauce Labs Bike Light",
+      "price": 9.99,
+      "description": "A well-lit cycling accessory",
+      "image": "bike-light.png"
+    },
+    {
+      "id": 2,
+      "name": "Sauce Labs Bicycle",
+      "price": 49.99,
+      "description": "A reliable bicycle for all your needs",
+      "image": "bicycle.png"
+    },
+    {
+      "id": 3,
+      "name": "Sauce Labs Backpack",
+      "price": 29.99,
+      "description": "A sturdy backpack for daily use",
+      "image": "backpack.png"
+    },
+    {
+      "id": 4,
+      "name": "Sauce Labs T-Shirt",
+      "price": 15.99,
+      "description": "A comfortable t-shirt",
+      "image": "t-shirt.png"
+    },
+    {
+      "id": 5,
+      "name": "Sauce Labs Jeans",
+      "price": 29.99,
+      "description": "Classic fit jeans",
+      "image": "jeans.png"
+    },
+    {
+      "id": 6,
+      "name": "Sauce Labs Fleece Jacket",
+      "price": 39.99,
+      "description": "A warm fleece jacket",
+      "image": "fleece-jacket.png"
+    }
+  ],
+  "expectedTotals": {
+    "bikeLightAndBackpack": 39.98,
+    "allSixItems": 179.94
+  }
+}

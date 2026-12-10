@@ -1,0 +1,186 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run npm audit
+        run: npm audit --audit-level=moderate || true
+
+      - name: Upload vulnerability report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vulnerability-report
+          path: |
+            package-lock.json
+            *.audit
+          retention-days: 7
+
+  build-and-test:
+    name: Build and Test
+    needs: security-scan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browsers: [chromium, firefox, webkit]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install ${{ matrix.browsers }}
+
+      - name: Run ${{ matrix.browsers }} tests
+        run: |
+          npm run test:chromium
+          npm run test:firefox
+          npm run test:webkit
+        env:
+          BASE_URL: ${{ secrets.BASE_URL || 'https://www.saucedemo.com' }}
+          SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME || 'standard_user' }}
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD || 'secret_sauce' }}
+
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html-report-${{ matrix.browsers }}
+          path: playwright-report
+          retention-days: 30
+
+      - name: Upload Allure results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-results-${{ matrix.browsers }}
+          path: allure-results
+          retention-days: 30
+
+  ui-tests:
+    name: UI Tests (Smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install-deps chromium
+
+      - name: Run smoke tests
+        run: npm run test:smoke
+
+  api-tests:
+    name: API Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run API tests
+        run: npm run test:api
+
+  reports:
+    name: Generate Reports
+    needs: [build-and-test, ui-tests, api-tests]
+    runs-on: ubuntu-latest
+    if: always()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Install Allure
+        run: |
+          npm install -g allure-commandline --unsafe-perm=true
+
+      - name: Generate Allure report
+        run: |
+          allure generate artifacts/allure-results-* --clean -o allure-report || true
+
+      - name: Upload Allure report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 30
+
+      - name: Publish HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-report
+          path: |
+            playwright-report
+            allure-report
+          retention-days: 30
+
+  # For demo apps that allow it - comment out for private repos
+  # comment-on-pr:
+  #   name: Comment on PR
+  #   needs: [build-and-test, reports]
+  #   runs-on: ubuntu-latest
+  #   if: github.event_name == 'pull_request'
+  #   steps:
+  #     - name: Comment
+  #       uses: actions/github-script@v7
+  #       with:
+  #         script: |
+  #           const { owner, repo, number } = context.issue;
+  #           await github.rest.issues.createComment({
+  #             owner,
+  #             repo,
+  #             issue_number: number,
+  #             body: '✅ Tests passed! Check the artifacts for detailed reports.'
+  #           });
